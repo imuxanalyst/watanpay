@@ -22,7 +22,26 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 @keyframes in{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes inb{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes out{to{opacity:0;transform:scale(.97)}}
-.bd{flex:1;overflow-y:auto;padding:0 18px 18px}
+.bd{flex:1;overflow-y:auto;padding:0 18px 18px;scrollbar-width:none;-ms-overflow-style:none}
+.bd::-webkit-scrollbar,.phone ::-webkit-scrollbar{display:none;width:0;height:0}
+.splash{background:var(--g)!important;color:#fff;align-items:center;justify-content:center;gap:18px}
+.mark{width:104px;height:104px;border-radius:30px;background:#fff;position:relative;overflow:hidden;animation:mk .7s cubic-bezier(.2,1.4,.4,1) both}
+.mark:before{content:"";position:absolute;width:68px;height:68px;border-radius:50%;background:var(--g);left:18px;top:18px}
+.mark:after{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:#fff;left:38px;top:12px;animation:cres .7s .5s cubic-bezier(.2,.8,.2,1) both}
+.mark i{position:absolute;width:24px;height:24px;background:var(--g);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);right:18px;top:26px;z-index:2;animation:star .5s 1.05s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes mk{from{transform:scale(0) rotate(-40deg);opacity:0}}
+@keyframes cres{from{transform:translate(60px,-40px)}}
+@keyframes star{from{transform:scale(0) rotate(-90deg)}}
+.sname{font-weight:800;font-size:34px;letter-spacing:-.03em;animation:up .5s 1.3s both}
+.stag{font-family:"Noto Nastaliq Urdu",serif;font-size:24px;color:var(--lime);animation:up .5s 1.6s both}
+.sdots{display:flex;gap:6px;margin-top:20px;animation:up .4s 1.9s both}.sdots i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:bl 1s infinite alternate}.sdots i:nth-child(2){animation-delay:.2s}.sdots i:nth-child(3){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes bl{to{opacity:.25}}
+.atop{background:var(--g);color:#fff;padding:34px 22px 30px;border-radius:0 0 32px 32px;flex:none}
+.atab{display:grid;grid-template-columns:1fr 1fr;background:var(--mint);border-radius:16px;padding:4px;margin:18px 0 16px;font-weight:700;font-size:14px}
+.atab button{padding:11px;border-radius:13px;color:var(--g);transition:.25s}.atab .on{background:var(--g);color:#fff}
+.fld{display:block;margin-bottom:12px;animation:up .35s both}.fld span{display:block;font-size:12px;color:var(--mute);margin-bottom:5px;font-weight:600}
+.fld input,.fld select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:0;transition:border-color .2s}
+.fld input:focus,.fld select:focus{border-color:var(--g3)}
 .top{background:var(--g);color:#fff;padding:20px 18px 22px;border-radius:0 0 28px 28px;margin:0 -18px 16px}
 .row{display:flex;justify-content:space-between;align-items:center}
 .av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--mint2);flex:none;display:flex;align-items:center;justify-content:center;font-size:18px}
@@ -91,7 +110,7 @@ const AV={"imran": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My
 const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toLocaleString('en-US');
 const img=k=>`<span class="av"><img src="${AV[k]}" alt=""></span>`;
 const PROP=[.5376,.224,.1254,.113];
-const init=()=>({role:'imran',scr:'home',wallet:1640,rate:74.90,fee:10,amount:1500,to:'ammi',
+const init=()=>({role:'imran',scr:'splash',tab:'in',wallet:1640,rate:74.90,fee:10,amount:1500,to:'ammi',
  ammi:111601,jars:[60000,25000,14000,12601],opened:true,thanked:true,newMoney:false,lastPkr:111601,lastSar:1500,lastTime:'2 min ago',billPaid:false,step:4,cash:20000,code:null,
  recent:[{a:'sana',t:'Sana · Lahore',s:'Uni fees · 3 Nov',v:'Rs 40,000'},{a:'⚡',t:'Electricity bill',s:'Paid for Ammi · 28 Oct',v:'Rs 13,420'}]});
 let S=init(),timers=[];
@@ -104,6 +123,18 @@ function tabs(on){return `<div class="tabs">${[['home','⌂','Home'],['send','�
 const wave=`<span class="wave">${[5,8,4,9,6,3,7,9,5,8,4,6,9,5,7,3,8,6].map((h,i)=>`<i style="height:${h*10}%;animation-delay:${i*60}ms"></i>`).join('')}</span>`;
 function play(el){el.classList.add('playing');el.querySelector('.pl').textContent='❚❚';setTimeout(()=>{el.classList.remove('playing');el.querySelector('.pl').textContent='▶'},3200)}
 const V={
+splash:()=>`<div class="mark"><i></i></div><div class="sname">WatanPay</div><div class="stag">گھر تک، پوری رقم</div><div class="sdots"><i></i><i></i><i></i></div>`,
+auth:()=>`<div class="atop"><div class="row" style="justify-content:flex-start;gap:12px"><div class="mark" style="zoom:.42;animation:none"><i style="animation:none"></i></div><b style="font-size:20px">WatanPay</b></div>
+ <div style="font-weight:800;font-size:28px;letter-spacing:-.02em;margin-top:20px;line-height:1.1">${S.tab=='in'?'Welcome back':'Send home,<br>the full amount'}</div><div class="lbl" style="margin-top:6px;font-size:13px">${S.tab=='in'?'Sign in to send money home':'Create your account in a minute'}</div></div>
+ <div class="bd"><div class="atab"><button class="${S.tab=='in'?'on':''}" onclick="S.tab='in';go('auth')">Sign in</button><button class="${S.tab=='up'?'on':''}" onclick="S.tab='up';go('auth')">Sign up</button></div>
+ ${S.tab=='up'?`<label class="fld"><span>Full name</span><input value="Imran Ahmed" autocomplete="off"></label>
+ <label class="fld" style="animation-delay:.05s"><span>Country you work in</span><select><option>🇸🇦 Saudi Arabia</option><option>🇦🇪 United Arab Emirates</option><option>🇬🇧 United Kingdom</option><option>🇺🇸 United States</option></select></label>`:''}
+ <label class="fld" style="animation-delay:.1s"><span>Mobile number</span><input inputmode="tel" value="+966 55 010 4417" autocomplete="off"></label>
+ <label class="fld" style="animation-delay:.15s"><span>${S.tab=='in'?'PIN':'Create a 4-digit PIN'}</span><input inputmode="numeric" value="••••" autocomplete="off"></label>
+ <button class="btn" style="margin-top:6px" onclick="signIn()">${S.tab=='in'?'Sign in':'Create account'}</button>
+ <div class="sm mute" style="text-align:center;margin-top:14px">${S.tab=='in'?'Forgot PIN?':'By continuing you agree to the Terms and Privacy Policy'}</div>
+ <div class="note" style="text-align:center">Demo sign-in — no real account or details are used.</div></div>`,
+loading:()=>`<div class="center"><div class="spin"></div><b>${S.tab=='in'?'Signing you in…':'Setting up your wallet…'}</b></div>`,
 home:()=>`<div class="bd"><div class="top"><div class="row" style="margin-bottom:14px"><b style="font-size:18px">Salam, Imran</b>${img('imran')}</div>
  <div class="lbl">Wallet · Riyadh</div><div class="balv">SAR <span data-count="${S.wallet}" data-dec="2">${S.wallet.toFixed(2)}</span></div>
  <div class="rate"><span>1 SAR = <b>Rs ${S.rate.toFixed(2)}</b></span><span class="lock">Locked 24h</span></div></div>
@@ -147,7 +178,7 @@ bill:()=>`<div class="hd"><button onclick="go('family',1)">‹ Pay a bill at hom
 billdone:()=>`<div class="center"><svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52 L44 66 L70 36"/></svg><div class="v" style="color:var(--g)">Rs 13,420</div><b>Electricity bill paid</b><span class="sm mute">From the Bijli jar · Ammi has been told</span><div style="height:10px"></div><button class="btn" onclick="go('family')">Back to family wallet</button></div>`,
 me:()=>`<div class="hd"><span>Me</span></div><div class="bd"><div class="center" style="flex:none">${img('imran').replace('class="av"','class="av" style="width:86px;height:86px"')}<b style="font-size:18px">Imran Ahmed</b><span class="sm mute">Riyadh, Saudi Arabia · Verified ✓</span></div>
  ${[['Wallet','SAR '+S.wallet.toFixed(2)],['Rate lock','24 hours'],['Payday reminder','25th of each month'],['Language','English · اردو'],['Sent this year','Rs 1,339,212'],['Help','In-app chat']].map(r=>`<div class="set"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
- <button class="btn l" style="margin-top:16px" onclick="S=init();setRole('imran')">Reset demo</button></div>${tabs('me')}`,
+ <button class="btn l" style="margin-top:16px" onclick="S.tab='in';go('auth')">Sign out</button></div>${tabs('me')}`,
 uhome:()=>`<div class="ur" style="display:flex;flex-direction:column;height:100%"><div class="bd" style="padding-top:16px"><div class="row" style="margin-bottom:6px"><b style="font-size:21px">السلام علیکم، امی</b>${img('shamim')}</div>
  <div style="background:var(--g);color:#fff;border-radius:22px;padding:12px 18px;margin-bottom:12px">${S.newMoney?'<div style="font-size:20px">پیسہ آ گیا!</div>':'<div style="font-size:16px;color:var(--lime)">آپ کے بٹوے میں</div>'}<div class="n balv" style="text-align:right">Rs <span data-count="${S.ammi}">${fmt(S.ammi)}</span></div><div style="font-size:15px;color:var(--lime)">عمران نے ریاض سے <span class="n">Rs ${fmt(S.lastPkr)}</span> بھیجے</div></div>
  <button class="vn" style="direction:ltr" onclick="play(this)"><span class="pl">▶</span>${wave}<span class="n sm" style="color:var(--g)">0:12</span></button>
@@ -165,6 +196,7 @@ cash:()=>`<div class="ur" style="display:flex;flex-direction:column;height:100%"
 thanks:()=>`<div class="ur center"><div style="font-size:22px">عمران کے لیے پیغام</div><div class="rec" id="rec">●</div><div class="n v" id="rt">0:00</div><div class="mute" style="font-size:16px">ریکارڈ ہو رہا ہے</div><button class="btn" onclick="sendThanks()">بھیجیں</button><button class="btn l" onclick="go('uhome',1)">واپس</button></div>`,
 thanked:()=>`<div class="ur center"><svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52 L44 66 L70 36"/></svg><div style="font-size:24px">شکریہ بھیج دیا گیا</div><div class="mute" style="font-size:16px">عمران کو آپ کی آواز مل جائے گی</div><button class="btn" onclick="go('uhome')">واپس</button></div>`
 };
+function signIn(){go('loading');later(()=>go('home'),1100)}
 function calc(){const el=$('#amt');if(!el)return;S.amount=parseFloat(el.value)||0;const bad=S.amount>S.wallet?'More than your wallet balance':S.amount<=S.fee?'Enter an amount above SAR '+S.fee:'';
  $('#rcv').textContent=bad?'—':fmt(pkr());$('#b1').textContent='SAR '+S.amount.toFixed(2);$('#b2').textContent=bad?'—':'SAR '+(S.amount-S.fee).toFixed(2)+' × '+S.rate.toFixed(2);$('#b3').textContent=bad?'—':'Rs '+fmt(pkr());$('#err').textContent=bad;$('#rv').disabled=!!bad}
 function doSend(){const p=pkr();go('sending');later(()=>{S.wallet-=S.amount;S.lastPkr=p;S.lastSar=S.amount;S.lastTime='just now';S.opened=false;S.thanked=false;S.newMoney=true;S.step=1;
@@ -174,12 +206,13 @@ function mkCode(){S.code=String(Math.floor(100000+Math.random()*900000)).replace
 function cashDone(){S.jars[0]=Math.max(0,S.jars[0]-S.cash);S.ammi-=S.cash;S.code=null;toast('✓ <span class="n">Rs '+fmt(S.cash)+'</span>');go('uhome')}
 function sendThanks(){S.thanked=true;go('thanked')}
 function toast(h){const t=document.createElement('div');t.className='toast';t.innerHTML=h;$('#phone').appendChild(t);setTimeout(()=>t.remove(),2600)}
-function render(back){const p=$('#phone');const old=p.querySelector('.scr');const n=document.createElement('div');n.className='scr'+(back?' back':'');n.innerHTML=V[S.scr]();
+function render(back){const p=$('#phone');const old=p.querySelector('.scr');const n=document.createElement('div');n.className='scr'+(back?' back':'')+(S.scr=='splash'?' splash':'');n.innerHTML=V[S.scr]();
  if(old){old.classList.add('out');setTimeout(()=>old.remove(),280)}p.appendChild(n);
- $('#sw').innerHTML=`<button class="${S.role=='imran'?'on':''}" onclick="setRole('imran')">Imran's phone</button><button class="${S.role=='ammi'?'on':''}" onclick="setRole('ammi')">Ammi's phone · اردو</button><button class="rs" onclick="S=init();setRole('imran')">↺</button>`;
+ $('#sw').innerHTML=`<button class="${S.role=='imran'?'on':''}" onclick="setRole('imran')">Imran's phone</button><button class="${S.role=='ammi'?'on':''}" onclick="setRole('ammi')">Ammi's phone · اردو</button><button class="rs" onclick="S=init();go('splash')">↺</button>`;
  requestAnimationFrame(()=>n.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'));
  n.querySelectorAll('[data-count]').forEach(countUp);
  if(S.scr=='send')calc();
+ if(S.scr=='splash')later(()=>go('auth'),2900);
  if(S.scr=='track'&&S.step<3){later(()=>{S.step=2;mark(n)},900);later(()=>{S.step=3;mark(n)},1900)}
  if(S.scr=='uhome'&&S.newMoney&&!S.opened){S.opened=true;S.step=4}
  if(S.scr=='cash'&&S.code){let s=900;const tk=()=>{const e=$('#cd');if(!e)return;e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');s--;later(tk,1000)};tk()}
